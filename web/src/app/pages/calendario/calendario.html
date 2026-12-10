@@ -1,0 +1,76 @@
+<header class="mb-6">
+  <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Calendário</h1>
+</header>
+
+<div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+  <full-calendar [options]="calendarOptions"></full-calendar>
+</div>
+
+@if (modalAberto()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" (click)="fechar()">
+    <div class="w-full max-w-md space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xl"
+      (click)="$event.stopPropagation()">
+
+      <h2 class="text-lg font-semibold text-slate-900">
+        {{ editandoId() ? 'Editar tarefa' : 'Nova tarefa' }}
+      </h2>
+
+      <div class="space-y-1.5">
+        <label class="block text-sm font-medium text-slate-700">Título</label>
+        <input name="titulo" placeholder="Título" [(ngModel)]="form.titulo"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="block text-sm font-medium text-slate-700">Anotação</label>
+        <textarea name="anotacao" rows="2" [(ngModel)]="form.anotacao"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"></textarea>
+      </div>
+
+      <div class="flex gap-3">
+        <div class="flex-1 space-y-1.5">
+          <label class="block text-sm font-medium text-slate-700">Data</label>
+          <input type="date" name="data" [(ngModel)]="form.data"
+            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+        </div>
+        <div class="flex-1 space-y-1.5">
+          <label class="block text-sm font-medium text-slate-700">Hora</label>
+          <input type="time" name="hora" [(ngModel)]="form.hora"
+            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+        </div>
+      </div>
+
+      <div class="flex gap-4">
+        <label class="flex items-center gap-2 text-sm text-slate-700">
+          <input type="checkbox" name="importante" [(ngModel)]="form.importante" class="h-4 w-4 accent-indigo-600">
+          Importante
+        </label>
+        <label class="flex items-center gap-2 text-sm text-slate-700">
+          <input type="checkbox" name="urgente" [(ngModel)]="form.urgente" class="h-4 w-4 accent-indigo-600">
+          Urgente
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2">
+        <button (click)="salvar()"
+          class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500">
+          Salvar
+        </button>
+        @if (editandoId()) {
+          <button (click)="concluir()"
+            class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50">
+            Concluir / Reabrir
+          </button>
+          <button (click)="excluir()"
+            class="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-500">
+            Excluir
+          </button>
+        }
+        <button (click)="fechar()"
+          class="ml-auto rounded-md px-4 py-2 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+}

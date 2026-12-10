@@ -1,0 +1,45 @@
+<div class="relative min-h-screen flex items-center justify-center bg-cover bg-center p-4 text-[#1f1b16]"
+  style="background-image: linear-gradient(rgba(40,25,10,.18), rgba(40,25,10,.28)), url('/login-bg.jpg');">
+
+  <form (ngSubmit)="criar()"
+    class="relative w-full max-w-sm overflow-hidden rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-8 shadow-[0_24px_60px_rgba(40,25,10,.35)] sm:p-10">
+
+    <span class="absolute left-10 top-0 h-4 w-11 rounded-b-[5px] bg-[#b45309]"></span>
+
+    <p class="font-['Fraunces',serif] text-[13px] text-[#7b7266]">{{ hoje }}</p>
+    <h1 class="font-['Fraunces',serif] text-3xl font-medium text-[#1f1b16]">Criar conta</h1>
+    <p class="mb-6 mt-1 text-sm text-[#5e554a]">Comece a organizar sua agenda</p>
+
+    <label for="nome" class="mb-2 block text-sm font-medium text-[#1f1b16]">Nome</label>
+    <input id="nome" name="nome" type="text" placeholder="Seu nome" [(ngModel)]="nome" required
+      class="mb-5 w-full rounded-lg border border-[#1f1b16]/10 bg-[#f4efe6] px-3 py-2 text-sm text-[#1f1b16] placeholder:text-[#7b7266] outline-none transition-colors duration-150 focus:border-[#b45309] focus:bg-[#fdfbf7] focus:ring-2 focus:ring-[#b45309]/20">
+
+    <label for="email" class="mb-2 block text-sm font-medium text-[#1f1b16]">E-mail</label>
+    <input id="email" name="email" type="email" placeholder="voce@exemplo.com" [(ngModel)]="email" required
+      class="mb-5 w-full rounded-lg border border-[#1f1b16]/10 bg-[#f4efe6] px-3 py-2 text-sm text-[#1f1b16] placeholder:text-[#7b7266] outline-none transition-colors duration-150 focus:border-[#b45309] focus:bg-[#fdfbf7] focus:ring-2 focus:ring-[#b45309]/20">
+
+    <label for="senha" class="mb-2 block text-sm font-medium text-[#1f1b16]">Senha</label>
+    <input id="senha" name="senha" type="password" placeholder="••••••••" [(ngModel)]="senha" required
+      class="mb-5 w-full rounded-lg border border-[#1f1b16]/10 bg-[#f4efe6] px-3 py-2 text-sm text-[#1f1b16] placeholder:text-[#7b7266] outline-none transition-colors duration-150 focus:border-[#b45309] focus:bg-[#fdfbf7] focus:ring-2 focus:ring-[#b45309]/20">
+
+    @if (erro()) {
+      <p class="mb-5 rounded-lg bg-[#dc2626]/10 px-3 py-2 text-sm text-[#b91c1c]">{{ erro() }}</p>
+    }
+
+    <button type="submit"
+      class="w-full rounded-lg bg-[#b45309] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#92400e] focus:outline-none focus:ring-2 focus:ring-[#b45309]/30">
+      Cadastrar
+    </button>
+
+    <p class="mt-4 text-center text-sm text-[#5e554a]">
+      Já tem conta?
+      <a routerLink="/login" class="font-medium text-[#b45309] underline-offset-4 hover:underline">Entrar</a>
+    </p>
+  </form>
+
+  <footer class="absolute inset-x-0 bottom-0 hidden p-5 text-center sm:block">
+    <p class="text-xs text-white/70">
+      <span class="font-['Fraunces',serif] text-white/85">AgendaWeb</span> · sua agenda pessoal · 2026
+    </p>
+  </footer>
+</div>

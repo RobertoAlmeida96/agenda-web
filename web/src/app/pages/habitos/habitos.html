@@ -1,0 +1,79 @@
+<div class="relative mx-auto max-w-2xl">
+
+  <!-- brilho âmbar (só aparece no escuro, via --glow) -->
+  <div class="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full blur-3xl"
+    style="background-color: var(--glow);"></div>
+
+  <header class="relative mb-6">
+    <p class="font-['Fraunces',serif] text-[13px] text-[var(--acc-strong)]">cultive um de cada vez</p>
+    <div class="flex items-end justify-between">
+      <h1 class="font-['Fraunces',serif] text-3xl font-medium text-[var(--text)]">Hábitos</h1>
+      @if (habitos().length) {
+        <div class="text-right">
+          <p class="font-['Fraunces',serif] text-2xl font-medium text-[var(--acc)]">{{ concluidosHoje() }} / {{ habitos().length }}</p>
+          <p class="text-[11px] text-[var(--muted)]">concluídos hoje</p>
+        </div>
+      }
+    </div>
+  </header>
+
+  <!-- adicionar hábito -->
+  <form (ngSubmit)="adicionar()" class="relative mb-4 flex gap-2">
+    <input name="titulo" placeholder="Novo hábito para cultivar..." [(ngModel)]="novoTitulo"
+      class="flex-1 rounded-lg border border-[color:var(--line)] bg-[var(--field)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--muted)] outline-none transition-colors duration-150 focus:border-[var(--acc)] focus:bg-[var(--surface)] focus:ring-2 focus:ring-[color:var(--acc-ring)]">
+    <button type="submit"
+      class="rounded-lg bg-[var(--acc)] px-4 py-2 text-sm font-medium text-[var(--acc-fg)] transition-colors duration-150 hover:bg-[var(--acc-h)] focus:outline-none focus:ring-2 focus:ring-[color:var(--acc-ring)]">
+      Adicionar
+    </button>
+  </form>
+
+  @if (habitos().length) {
+    <!-- cabeçalho dos dias da semana -->
+    <div class="relative mb-1 grid grid-cols-[1fr_auto] items-center px-4">
+      <span class="text-xs font-medium text-[var(--muted)]">esta semana</span>
+      <div class="flex gap-2">
+        @for (d of semana; track d.iso) {
+          <span class="w-6 text-center text-[10px]"
+            [class]="d.hoje ? 'font-medium text-[var(--acc)]' : 'text-[var(--muted)]'">{{ d.wd }}</span>
+        }
+      </div>
+    </div>
+
+    <!-- lista de hábitos -->
+    <ul class="relative space-y-2">
+      @for (h of habitos(); track h.id) {
+        <li class="grid grid-cols-[1fr_auto_auto] items-center gap-3 rounded-xl border px-4 py-3 transition-colors"
+          [class]="feito(h.dias, hoje)
+            ? 'border-[color:var(--acc-bd)] bg-[var(--acc-soft)]'
+            : 'border-[color:var(--line)] bg-[var(--surface)]'">
+          <span class="truncate text-sm text-[var(--text)]">{{ h.titulo }}</span>
+
+          <div class="flex gap-2">
+            @for (d of semana; track d.iso) {
+              <button type="button" (click)="alternar(h.id, d.iso)"
+                [attr.aria-label]="d.iso"
+                class="h-6 w-6 rounded-full transition-colors"
+                [class]="feito(h.dias, d.iso)
+                  ? (d.hoje ? 'bg-[var(--acc)] ring-2 ring-[color:var(--acc-ring)]' : 'bg-[var(--acc)]')
+                  : (d.hoje ? 'border-[1.5px] border-[var(--acc)]' : 'bg-[var(--dot)] hover:bg-[var(--line2)]')">
+              </button>
+            }
+          </div>
+
+          <button type="button" (click)="excluir(h.id)" aria-label="Excluir hábito"
+            class="text-[var(--muted)] transition-colors hover:text-[var(--err-fg)]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            </svg>
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="relative rounded-xl border border-dashed border-[color:var(--line2)] bg-[var(--surface)] px-4 py-12 text-center">
+      <p class="font-['Fraunces',serif] text-lg text-[var(--text)]">Nenhum hábito ainda</p>
+      <p class="mt-1 text-sm text-[var(--muted)]">Comece com um só. Pequeno e todo dia.</p>
+    </div>
+  }
+
+</div>

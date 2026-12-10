@@ -1,0 +1,33 @@
+<div class="flex flex-col gap-4 border-t border-[#1f1b16]/10 bg-[#efe9df] p-7 md:border-l md:border-t-0">
+  <div class="font-['Fraunces',serif] text-[22px] font-medium">
+    Hoje
+    <span class="mt-0.5 block font-sans text-xs font-normal text-[#7b7266]">3 de 4 concluídas</span>
+  </div>
+
+  <div class="flex items-center gap-3 rounded-[10px] border border-[#1f1b16]/10 bg-[#fdfbf7] px-3 py-2.5 text-sm">
+    <span class="h-[9px] w-[9px] shrink-0 rounded-full border-[1.5px] border-[#b45309] bg-[#b45309]"></span>
+    <span class="text-[#7b7266] line-through">Reunião de equipe</span>
+  </div>
+  <div class="flex items-center gap-3 rounded-[10px] border border-[#1f1b16]/10 bg-[#fdfbf7] px-3 py-2.5 text-sm">
+    <span class="h-[9px] w-[9px] shrink-0 rounded-full border-[1.5px] border-[#b45309] bg-[#b45309]"></span>
+    <span class="text-[#7b7266] line-through">Almoço com Marina</span>
+  </div>
+  <div class="flex items-center gap-3 rounded-[10px] border border-[#1f1b16]/10 bg-[#fdfbf7] px-3 py-2.5 text-sm">
+    <span class="h-[9px] w-[9px] shrink-0 rounded-full border-[1.5px] border-[#7b7266]"></span>
+    <span>Revisar proposta</span>
+  </div>
+  <div class="flex items-center gap-3 rounded-[10px] border border-[#1f1b16]/10 bg-[#fdfbf7] px-3 py-2.5 text-sm">
+    <span class="h-[9px] w-[9px] shrink-0 rounded-full border-[1.5px] border-[#7b7266]"></span>
+    <span>Academia</span>
+  </div>
+
+  <div class="mt-1 flex gap-1.5">
+    @for (d of semana; track $index) {
+      <div class="flex-1 rounded-lg py-2 text-center text-xs"
+        [class]="d.hoje ? 'bg-[#b45309] text-white' : 'text-[#5e554a]'">
+        <span class="mb-0.5 block text-[10px]"
+          [class]="d.hoje ? 'text-white/75' : 'text-[#7b7266]'">{{ d.wd }}</span>{{ d.dia }}
+      </div>
+    }
+  </div>
+</div>

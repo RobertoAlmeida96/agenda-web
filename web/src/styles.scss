@@ -1,0 +1,63 @@
+/* You can add global styles to this file, and also import other style files */
+@use "tailwindcss";
+
+:root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* ===== Tema claro (papel morno) ===== */
+  --bg: #f7f4ee;
+  --sunken: #efe9df;
+  --surface: #fdfbf7;
+  --field: #f4efe6;
+  --line: rgba(31, 27, 22, 0.1);
+  --line2: rgba(31, 27, 22, 0.2);
+  --text: #1f1b16;
+  --text2: #5e554a;
+  --muted: #7b7266;
+  --acc: #b45309;
+  --acc-h: #92400e;
+  --acc-fg: #ffffff;
+  --acc-soft: rgba(180, 83, 9, 0.08);
+  --acc-bd: rgba(180, 83, 9, 0.28);
+  --acc-ring: rgba(180, 83, 9, 0.2);
+  --acc-strong: #92400e;
+  --dot: #e7ddcc;
+  --err-bg: rgba(220, 38, 38, 0.1);
+  --err-fg: #b91c1c;
+  --glow: transparent;
+}
+
+.dark {
+  /* ===== Tema escuro (carvão + âmbar, mood do print) ===== */
+  --bg: #1b1713;
+  --sunken: #16120e;
+  --surface: #231e18;
+  --field: #2a241d;
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.16);
+  --text: #f3ece0;
+  --text2: #b8ab98;
+  --muted: #8a7f70;
+  --acc: #f59e0b;
+  --acc-h: #d97706;
+  --acc-fg: #1b1713;
+  --acc-soft: rgba(217, 119, 6, 0.1);
+  --acc-bd: rgba(217, 119, 6, 0.28);
+  --acc-ring: rgba(245, 158, 11, 0.25);
+  --acc-strong: #c9a86f;
+  --dot: #3a322a;
+  --err-bg: rgba(220, 38, 38, 0.15);
+  --err-fg: #fca5a5;
+  --glow: rgba(217, 119, 6, 0.2);
+}
+
+/* Transição suave entre rotas (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+}
+
+/* Transição suave ao trocar de tema */
+body {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
