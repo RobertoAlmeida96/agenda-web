@@ -1,0 +1,29 @@
+@api = http://localhost:5000
+@token = COLE_AQUI_O_TOKEN
+
+### Cadastro
+POST {{api}}/auth/cadastro
+Content-Type: application/json
+
+{ "nome": "Roberto", "email": "roberto@teste.com", "senha": "123456" }
+
+### Login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "roberto@teste.com", "senha": "123456" }
+
+### Criar tarefa
+POST {{api}}/tarefas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "titulo": "Responder e-mails", "data": "2026-11-24", "importante": true, "urgente": true }
+
+### Tarefas de hoje
+GET {{api}}/tarefas?inicio=2026-11-24&fim=2026-11-24
+Authorization: Bearer {{token}}
+
+### Busca por palavra
+GET {{api}}/tarefas?busca=e-mail
+Authorization: Bearer {{token}}
