@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Agenda.Api.Controllers;
 
 [ApiController]
-[Route("auth")]
+[Route("api/auth")]
 public class AuthController(AppDbContext db, TokenService tokens) : ControllerBase
 {
     [HttpPost("cadastro")]

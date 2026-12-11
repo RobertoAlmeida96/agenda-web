@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Agenda.Api.Controllers;
 
 [ApiController]
-[Route("tarefas")]
+[Route("api/tarefas")]
 [Authorize]
 public class TarefasController(AppDbContext db) : ControllerBase
 {

@@ -1,0 +1,16 @@
+# Node
+web/node_modules
+web/dist
+web/.angular
+
+# .NET
+api/bin
+api/obj
+
+# Dev / repo
+.git
+.planning
+.claude
+guia
+prints
+**/*.user

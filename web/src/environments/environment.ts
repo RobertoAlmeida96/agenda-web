@@ -1,3 +1,4 @@
+// Produção: o front é servido pela própria API, então a URL é relativa (mesma origem).
 export const environment = {
-  apiUrl: 'http://localhost:5000'
+  apiUrl: '/api'
 };
