@@ -22,6 +22,49 @@ namespace Agenda.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Agenda.Api.Models.Habito", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Titulo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Habitos");
+                });
+
+            modelBuilder.Entity("Agenda.Api.Models.HabitoDia", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly>("Data")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("HabitoId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HabitoId", "Data")
+                        .IsUnique();
+
+                    b.ToTable("HabitoDias");
+                });
+
             modelBuilder.Entity("Agenda.Api.Models.Tarefa", b =>
                 {
                     b.Property<Guid>("Id")
@@ -94,6 +137,24 @@ namespace Agenda.Api.Migrations
                     b.ToTable("Usuarios");
                 });
 
+            modelBuilder.Entity("Agenda.Api.Models.Habito", b =>
+                {
+                    b.HasOne("Agenda.Api.Models.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Agenda.Api.Models.HabitoDia", b =>
+                {
+                    b.HasOne("Agenda.Api.Models.Habito", null)
+                        .WithMany("Dias")
+                        .HasForeignKey("HabitoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Agenda.Api.Models.Tarefa", b =>
                 {
                     b.HasOne("Agenda.Api.Models.Usuario", null)
@@ -101,6 +162,11 @@ namespace Agenda.Api.Migrations
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Agenda.Api.Models.Habito", b =>
+                {
+                    b.Navigation("Dias");
                 });
 #pragma warning restore 612, 618
         }

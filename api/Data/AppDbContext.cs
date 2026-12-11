@@ -7,6 +7,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<Tarefa> Tarefas => Set<Tarefa>();
+    public DbSet<Habito> Habitos => Set<Habito>();
+    public DbSet<HabitoDia> HabitoDias => Set<HabitoDia>();
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
@@ -17,5 +19,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .HasForeignKey(t => t.UsuarioId);
 
         mb.Entity<Tarefa>().HasIndex(t => new { t.UsuarioId, t.Data });
+
+        mb.Entity<Habito>()
+            .HasOne<Usuario>().WithMany()
+            .HasForeignKey(h => h.UsuarioId);
+
+        mb.Entity<Habito>()
+            .HasMany(h => h.Dias).WithOne()
+            .HasForeignKey(d => d.HabitoId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        mb.Entity<HabitoDia>().HasIndex(d => new { d.HabitoId, d.Data }).IsUnique();
     }
 }
