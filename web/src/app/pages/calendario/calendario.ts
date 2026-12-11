@@ -81,7 +81,7 @@ export class Calendario implements AfterViewInit {
     if (t.concluida) return '#9ca3af';                // cinza
     if (t.importante && t.urgente) return '#dc2626';  // vermelho
     if (t.urgente) return '#ea580c';                  // laranja
-    if (t.importante) return '#2563eb';               // azul
+    if (t.importante) return '#b45309';               // âmbar (importante)
     return '#16a34a';                                 // verde
   }
 

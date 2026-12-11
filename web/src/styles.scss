@@ -61,3 +61,32 @@
 body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
+
+/* ===== FullCalendar segue os tokens (claro/escuro) ===== */
+.fc {
+  --fc-border-color: var(--line);
+  --fc-page-bg-color: var(--surface);
+  --fc-neutral-bg-color: var(--sunken);
+  --fc-today-bg-color: var(--acc-soft);
+  --fc-list-event-hover-bg-color: var(--sunken);
+  --fc-button-bg-color: var(--acc);
+  --fc-button-border-color: var(--acc);
+  --fc-button-hover-bg-color: var(--acc-h);
+  --fc-button-hover-border-color: var(--acc-h);
+  --fc-button-active-bg-color: var(--acc-h);
+  --fc-button-active-border-color: var(--acc-h);
+  --fc-button-text-color: var(--acc-fg);
+  color: var(--text);
+}
+
+/* dia de hoje: número em âmbar */
+.fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+  color: var(--acc);
+  font-weight: 600;
+}
+
+/* título da barra em Fraunces */
+.fc .fc-toolbar-title {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+}
