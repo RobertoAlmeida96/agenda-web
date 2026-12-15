@@ -1,14 +1,14 @@
-<header class="mb-6">
+<header class="u-enter mb-6">
   <h1 class="font-['Fraunces',serif] text-3xl font-medium text-[var(--text)]">Calendário</h1>
 </header>
 
-<div class="rounded-xl border border-[color:var(--line)] bg-[var(--surface)] p-4">
+<div class="u-enter rounded-xl border border-[color:var(--line)] bg-[var(--surface)] p-4">
   <full-calendar [options]="calendarOptions"></full-calendar>
 </div>
 
 @if (modalAberto()) {
   <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" (click)="fechar()">
-    <div class="w-full max-w-md space-y-4 rounded-xl border border-[color:var(--line)] bg-[var(--surface)] p-6 shadow-[0_18px_50px_rgba(0,0,0,.35)]"
+    <div class="u-enter w-full max-w-md space-y-4 rounded-xl border border-[color:var(--line)] bg-[var(--surface)] p-6 shadow-[0_18px_50px_rgba(0,0,0,.35)]"
       (click)="$event.stopPropagation()">
 
       <h2 class="font-['Fraunces',serif] text-xl font-medium text-[var(--text)]">
@@ -53,7 +53,7 @@
 
       <div class="flex flex-wrap items-center gap-2 pt-2">
         <button (click)="salvar()"
-          class="rounded-lg bg-[var(--acc)] px-4 py-2 text-sm font-medium text-[var(--acc-fg)] transition-colors hover:bg-[var(--acc-h)]">
+          class="u-press rounded-lg bg-[var(--acc)] px-4 py-2 text-sm font-medium text-[var(--acc-fg)] transition-colors hover:bg-[var(--acc-h)]">
           Salvar
         </button>
         @if (editandoId()) {

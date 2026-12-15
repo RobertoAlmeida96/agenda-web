@@ -1,4 +1,4 @@
-<div class="relative mx-auto max-w-2xl">
+<div class="u-enter relative mx-auto max-w-2xl">
 
   <!-- brilho âmbar (só aparece no escuro, via --glow) -->
   <div class="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full blur-3xl"
@@ -22,7 +22,7 @@
     <input name="titulo" placeholder="Novo hábito para cultivar..." [(ngModel)]="novoTitulo"
       class="flex-1 rounded-lg border border-[color:var(--line)] bg-[var(--field)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--muted)] outline-none transition-colors duration-150 focus:border-[var(--acc)] focus:bg-[var(--surface)] focus:ring-2 focus:ring-[color:var(--acc-ring)]">
     <button type="submit"
-      class="rounded-lg bg-[var(--acc)] px-4 py-2 text-sm font-medium text-[var(--acc-fg)] transition-colors duration-150 hover:bg-[var(--acc-h)] focus:outline-none focus:ring-2 focus:ring-[color:var(--acc-ring)]">
+      class="u-press rounded-lg bg-[var(--acc)] px-4 py-2 text-sm font-medium text-[var(--acc-fg)] transition-colors duration-150 hover:bg-[var(--acc-h)] focus:outline-none focus:ring-2 focus:ring-[color:var(--acc-ring)]">
       Adicionar
     </button>
   </form>
@@ -40,7 +40,7 @@
     </div>
 
     <!-- lista de hábitos -->
-    <ul class="relative space-y-2">
+    <ul class="u-stagger relative space-y-2">
       @for (h of habitos(); track h.id) {
         <li class="grid grid-cols-[1fr_auto_auto] items-center gap-3 rounded-xl border px-4 py-3 transition-colors"
           [class]="feito(h.dias, hoje)
@@ -52,7 +52,7 @@
             @for (d of semana; track d.iso) {
               <button type="button" (click)="alternar(h.id, d.iso)"
                 [attr.aria-label]="d.iso"
-                class="h-6 w-6 rounded-full transition-colors"
+                class="u-press h-6 w-6 rounded-full transition-colors"
                 [class]="feito(h.dias, d.iso)
                   ? (d.hoje ? 'bg-[var(--acc)] ring-2 ring-[color:var(--acc-ring)]' : 'bg-[var(--acc)]')
                   : (d.hoje ? 'border-[1.5px] border-[var(--acc)]' : 'bg-[var(--dot)] hover:bg-[var(--line2)]')">

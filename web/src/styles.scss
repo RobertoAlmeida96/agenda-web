@@ -25,6 +25,11 @@
   --err-bg: rgba(220, 38, 38, 0.1);
   --err-fg: #b91c1c;
   --glow: transparent;
+
+  /* ===== Motion ===== */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;   /* hover, press, toggles */
+  --dur-enter: 420ms;  /* entradas de conteúdo */
 }
 
 .dark {
@@ -59,7 +64,42 @@
 
 /* Transição suave ao trocar de tema */
 body {
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+/* ===== Motion: entradas e feedback tátil =====
+   Tudo dentro de no-preference: quem pede menos movimento vê o estado final,
+   sem animação (e sem ficar preso em opacity:0, pois a regra nem existe). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes u-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* Entrada de um bloco (fade + sobe ~8px) */
+  .u-enter { animation: u-rise var(--dur-enter) var(--ease) both; }
+
+  /* Entrada em cascata nos filhos diretos (listas, grades de KPI) */
+  .u-stagger > * { animation: u-rise var(--dur-enter) var(--ease) both; }
+  .u-stagger > *:nth-child(1) { animation-delay: 40ms; }
+  .u-stagger > *:nth-child(2) { animation-delay: 80ms; }
+  .u-stagger > *:nth-child(3) { animation-delay: 120ms; }
+  .u-stagger > *:nth-child(4) { animation-delay: 160ms; }
+  .u-stagger > *:nth-child(5) { animation-delay: 200ms; }
+  .u-stagger > *:nth-child(6) { animation-delay: 240ms; }
+
+  /* Press tátil: afunda 3% ao clicar, solta com a curva padrão */
+  .u-press { transition-property: color, background-color, border-color, box-shadow, transform; }
+  .u-press:active:not(:disabled) { transform: scale(0.97); }
+}
+
+/* Acessibilidade: desliga movimento para quem pede */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 
 /* ===== FullCalendar segue os tokens (claro/escuro) ===== */

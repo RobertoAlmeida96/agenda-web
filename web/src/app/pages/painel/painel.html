@@ -1,4 +1,4 @@
-<div class="space-y-6">
+<div class="u-enter space-y-6">
 
   <div>
     <h1 class="font-['Fraunces',serif] text-3xl font-medium text-[var(--text)]">Painel</h1>
@@ -6,7 +6,7 @@
   </div>
 
   <!-- KPIs -->
-  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+  <div class="u-stagger grid grid-cols-2 gap-4 lg:grid-cols-4">
     <div class="rounded-xl border border-[color:var(--line)] bg-[var(--surface)] p-4 transition-colors hover:border-[color:var(--line2)]">
       <p class="text-sm text-[var(--muted)]">Tarefas hoje</p>
       <p class="mt-1 font-['Fraunces',serif] text-3xl font-medium text-[var(--text)]">{{ totalHoje() }}</p>
@@ -32,9 +32,9 @@
       @for (d of dias(); track d.data) {
         <div class="flex flex-1 flex-col items-center gap-2">
           <div class="flex w-full flex-1 items-end">
-            <div class="flex w-full flex-col justify-end overflow-hidden rounded-t bg-[var(--dot)] transition-all duration-500"
+            <div class="flex w-full flex-col justify-end overflow-hidden rounded-t bg-[var(--dot)] transition-[height] duration-500 ease-[var(--ease)]"
               [style.height.%]="(d.total / maxBarra()) * 100">
-              <div class="w-full bg-[var(--acc)] transition-all duration-500"
+              <div class="w-full bg-[var(--acc)] transition-[height] duration-500 ease-[var(--ease)]"
                 [style.height.%]="d.total ? (d.feitas / d.total) * 100 : 0"></div>
             </div>
           </div>
