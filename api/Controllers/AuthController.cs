@@ -3,12 +3,14 @@ using Agenda.Api.Dtos;
 using Agenda.Api.Models;
 using Agenda.Api.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 namespace Agenda.Api.Controllers;
 
 [ApiController]
 [Route("api/auth")]
+[EnableRateLimiting("auth")]
 public class AuthController(AppDbContext db, TokenService tokens) : ControllerBase
 {
     [HttpPost("cadastro")]
