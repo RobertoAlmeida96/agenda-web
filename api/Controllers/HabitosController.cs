@@ -58,7 +58,12 @@ public class HabitosController(AppDbContext db) : ControllerBase
 
         var dia = habito.Dias.FirstOrDefault(d => d.Data == dto.Data);
         if (dia is null)
-            habito.Dias.Add(new HabitoDia { HabitoId = habito.Id, Data = dto.Data });
+        {
+            // Add explícito no DbSet força o estado Added. Pela navegação, o EF veria o
+            // Id já preenchido (Guid.NewGuid no model) e tentaria UPDATE em vez de INSERT.
+            // O fixup do EF já insere o novo dia em habito.Dias (não adicionar de novo).
+            db.HabitoDias.Add(new HabitoDia { HabitoId = habito.Id, Data = dto.Data });
+        }
         else
             habito.Dias.Remove(dia);
 
