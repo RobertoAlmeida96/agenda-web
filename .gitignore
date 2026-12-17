@@ -485,4 +485,9 @@ $RECYCLE.BIN/
 .claude/
 .planning/
 guia/
-prints/
+prints/*
+# exceto os prints usados no README (vitrine do repo)
+!prints/02-painel.png
+!prints/04-calendario.png
+!prints/05-habitos.png
+!prints/06-painel-escuro.png
