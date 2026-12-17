@@ -3,13 +3,13 @@
 > Agenda pessoal — tarefas, calendário e hábitos — com identidade visual própria
 > (papel/âmbar + tipografia Fraunces) e dark/light mode em todo o app.
 
-[![Live](https://img.shields.io/badge/demo-online-16a34a)](https://agenda-web-production-61b9796f.up.railway.app)
+[![Live](https://img.shields.io/badge/demo-online-16a34a)](https://agendaweb.up.railway.app)
 [![License: MIT](https://img.shields.io/badge/license-MIT-amber)](LICENSE)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![Angular 20](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?logo=postgresql&logoColor=white)
 
-**🔗 Demo ao vivo:** https://agenda-web-production-61b9796f.up.railway.app
+**🔗 Demo ao vivo:** https://agendaweb.up.railway.app
 (cadastre-se e use — é open source, MIT)
 
 ## O problema que resolve
