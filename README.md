@@ -95,6 +95,24 @@ Base: `/api` · rotas de tarefas e hábitos exigem `Authorization: Bearer <token
   respeita `X-Forwarded-For` atrás do proxy do Railway.
 - **Validação de entrada** nos DTOs (tamanho mínimo de senha, limites de tamanho).
 
+## Decisões e limitações conhecidas
+
+Este é um projeto pessoal/portfólio, e algumas escolhas foram deliberadas para manter
+o escopo enxuto. Os trade-offs estão documentados aqui de propósito:
+
+- **Cadastro sem verificação de e-mail.** O e-mail não é confirmado por link. Para uma
+  agenda pessoal isso é aceitável (cada conta só enxerga os próprios dados), mas permite
+  contas com e-mail falso. _Próximo passo:_ enviar link de confirmação quando houver um
+  serviço de e-mail; captcha se aparecer abuso de bots.
+- **JWT sem revogação no servidor.** Não há sessão no servidor — o token (validade de
+  **1 dia**) é válido até expirar, então o "sair" é client-side e não dá para derrubar um
+  token específico remotamente. A janela curta mitiga token vazado. _Próximo passo:_
+  "security stamp" por usuário (ou denylist) para permitir logout remoto e invalidar
+  tokens ao trocar a senha.
+- **Sem recuperação de senha.** Depende da verificação de e-mail acima; fora do escopo
+  atual.
+- **Plano hobby do Railway.** O limite prático é cota/custo da hospedagem, não o código.
+
 ## Rodando localmente
 
 Pré-requisitos: **.NET 10 SDK**, **Node 22+**, **Postgres** rodando.
